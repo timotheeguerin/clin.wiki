@@ -16,6 +16,7 @@ It takes 3 arguments and an optional block:
 
 ## Examples
 Simple example:
-```
-  option :require
+```ruby
+  option :require, 'Require a library'
+  # => -r --require REQUIRE           Require a library
 ```
