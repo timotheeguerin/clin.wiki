@@ -14,7 +14,7 @@ It takes 3 arguments and an optional block:
  * `out`: The output hash that will be used to create the command.
  * `value`: The option value. If no argument the value is true.
 
-### Examples
+
 Simple example:
 ```ruby
   option :require, 'Require a library'
@@ -24,10 +24,25 @@ Simple example:
 
 ## flag_option(name, description, **config, &block)
 A flag option is just an helper method that set the option argument to be false.
-```
+```ruby
   # Bad
   option :verbose, 'Let the console speak', argument: false
 
   # Good
   flag_option :verbose, 'Let the console speak'
+  # => -v --verbose          Let the console speak
+```
+
+
+## Examples
+
+```ruby
+  option :require, 'Require a library', argument: 'LIBRARY'
+  # => -r --require LIBRARY           Require a library
+
+  flag_option :help, 'Show the help', short: false
+  # => --help                         Show the help
+
+  option :add_location, 'Add a new location', short: false, long: '--add-location'
+  # => --add-location ADD_LOCATION    Add a new location
 ```
