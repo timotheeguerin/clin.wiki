@@ -20,3 +20,14 @@ Simple example:
   option :require, 'Require a library'
   # => -r --require REQUIRE           Require a library
 ```
+
+
+# flag_option(name, description, **config, &block)
+A flag option is just an helper method that set the option argument to be false.
+```
+  # Bad
+  option :verbose, 'Let the console speak', argument: false
+
+  # Good
+  flag_option :verbose, 'Let the console speak'
+```
