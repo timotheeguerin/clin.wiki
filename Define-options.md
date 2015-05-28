@@ -43,6 +43,6 @@ A flag option is just an helper method that set the option argument to be false.
   flag_option :help, 'Show the help', short: false
   # => --help                         Show the help
 
-  option :add_location, 'Add a new location', short: false, long: '--add-location'
+  option :add_location, 'Add a new location', short: false
   # => --add-location ADD_LOCATION    Add a new location
 ```
