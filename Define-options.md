@@ -1,4 +1,4 @@
-# option(name, description, **config, &block)
+## option(name, description, **config, &block)
 All the options can be defined using the `.option` class method. 
 It takes 3 arguments and an optional block:
 * `name`: Name of the option that will be in the params when initializing the command. Is also used to deduce the option short and long keys if they are not specified.
@@ -14,7 +14,7 @@ It takes 3 arguments and an optional block:
  * `out`: The output hash that will be used to create the command.
  * `value`: The option value. If no argument the value is true.
 
-## Examples
+### Examples
 Simple example:
 ```ruby
   option :require, 'Require a library'
@@ -22,7 +22,7 @@ Simple example:
 ```
 
 
-# flag_option(name, description, **config, &block)
+## flag_option(name, description, **config, &block)
 A flag option is just an helper method that set the option argument to be false.
 ```
   # Bad
