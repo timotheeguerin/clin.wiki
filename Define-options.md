@@ -5,7 +5,7 @@ It takes 3 arguments and an optional block:
 * `description`: Description of the option that will be diplayed with the help.
 * `**config`: Named parameters for configuring the command. Available arguments are
   * `short`: Define the short name of the option(e.g. -v for verbose). Set to false the disable the short name. If short is not specified the first letter of the name will be used.(e.g. If name is `:help` then short will be `-h`).
-  * `long`: Same as short but for the long name(e.g. --verbose for verbose). By default it will be the name lowercased
+  * `long`: Same as short but for the long name(e.g. --verbose for verbose). By default it will be the name lowercased. Underscore will be replaced by dash.(e.g. `:add_location => --add-location`
   * `argument`: If the option accept an argument(e.g. -p PORT) use this option to change the name(will only affect the doc). If argument is false then the option will not accept any argument(see `.flag_option`). By default it will be the name uppercased.
  * `argument_optional`: If the option argument is optional or not('--opt [ARG]'). Default: `false`
  * `type`: If you want the option argument to be automaticaly casted to the given type(e.g. type: Float)
