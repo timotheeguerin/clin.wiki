@@ -46,3 +46,44 @@ A flag option is just an helper method that set the option argument to be false.
   option :add_location, 'Add a new location', short: false
   # => --add-location ADD_LOCATION    Add a new location
 ```
+
+## list_option(name, description, **config)
+This is for options that can be reused multiple times in the CL. Instead of saving only the last use it will store every value in an array.
+This is equivalent
+```ruby
+# Using option
+option :echo, 'Echo the message' do |opts, out, value|
+  out[:echo] ||= []
+  out[:echo] << value
+end
+
+# Using list_option
+list_option :echo, 'Echo the message'
+```
+
+## list_flag_option(name, description, **config)
+Similar to `flag_option` list_flag_option will not expect a value and instead count the number of times the option was used.
+
+Example:
+```ruby
+list_flag_option :verbose, 'Verbose'
+
+parse('-v --verbose -v')[:verbose] #=> 3
+```
+
+## auto_option(name, usage, &block)
+This parse a usage string and deduce the short, long, argument, description of the option from it.
+When option are very specific and need a lot of customization using the regular `option` method auto_option might be cleaner.
+To set the short name just insert -x in the usage
+To set the long name just put --xyz in the usage
+To specify argument, when defining the long add =argument(or =[argument] if optional)
+The description is the combination of all the word remaining.
+
+Example:
+```ruby
+# Long and unreadable
+option :name, 'Set the name', short: '-f', long: '--set-name', argument: 'LAST_NAME', optional_argument: true
+
+# Better shorter
+option :name, '-f --set-name=[LAST_NAME] Set the name'
+```
