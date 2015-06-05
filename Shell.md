@@ -53,3 +53,16 @@ choice2 = yes?('Is the earth round?', persit: true)
 # Doesn't prompt the user this time.
 choice2 #=> "yes"
 ```
+
+# file_conflict(filename, default: nil, &block)
+Helper method to deal with file conflict. This will propose the user the following choices:
+* yes: Yes for this one
+* no: No for this one
+* all: Yes for all one
+* quit: Quit the program
+* diff: Diff the 2 files
+* help: Show the help
+
+The `block` is used in case the user choose `:diff`. It should return the new content of the file.
+
+2 helper methods are also provided `#overwrite?` and `keep?` that respectively default to `yes` and `no`
