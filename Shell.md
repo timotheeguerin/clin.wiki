@@ -1,0 +1,55 @@
+Shell is a class to help interaction with the user such as asking him questions.
+
+## ask(statement, default: nil)
+This is the simpliest interaction. It ask the user for a reply by printing the statement.
+If the user reply nothing then the default value will be used.
+
+## choose(statement, choices, default: nil, allow_initials: false)
+Choose will ask the user to make a choice in the given list of `choices`.
+* `choices`: List of choices. This can be an array of choices or a Hash with the key being the choice and value the description.
+* `default`: A default value can also be supplied in the case the user will return nothing.
+* `allow_initals`: will allow the user to select the options using initals instead of the full choice(e.g. `y` instead of `yes`)
+
+Choose will keep asking the user until he choose a valid answer. On every failed answer the help menu will be printed.
+
+```ruby
+choice = choose('Choose a country?', %w(usa france germany italy))
+# $ Choose a country? [usa,france,germany,italy] france
+choice # => "france"
+
+choose('Choose a country?', %w(usa france germany italy, allow_initals: true))
+# $ Choose a country? [ufgi] f
+choice # => "france"
+
+choose('Choose a country?', %w(usa france germany italy, default: 'germany', allow_initals: true))
+# $ Choose a country? [ufGi]
+choice # => "germany"
+```
+
+## yes_or_no(statement, default: nil, persit: false)
+Ask a simple yes no question. Initals are allowed so the user can respond with yes, no, y and n.
+2 helper methods are also provided `yes?` and `no?` which respectively set the default to `yes` and `no`.
+* `default` must be `'yes'` or `'no'`
+* `persit` This add a new choice `always` which will rembember for all follwing yes_or_no question having persit set to true and won't ask the user again.
+```ruby
+choice = yes_or_no('Is the earth round?')
+# $ Is the earth round? [yn] y
+choice # => "yes"
+
+choice = yes?('Is the earth round?')
+# $ Is the earth round? [Yn]
+choice # => "yes"
+
+choice = no?('Is the earth flat?')
+# $ Is the earth flat? [yN]
+choice # => "no"
+
+# Persist example:
+choice = yes?('Is the earth round?', persit: true)
+# $ Is the earth round? [Yna] a
+choice #=> "yes"
+
+choice2 = yes?('Is the earth round?', persit: true)
+# Doesn't prompt the user this time.
+choice2 #=> "yes"
+```
