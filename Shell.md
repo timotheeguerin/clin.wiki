@@ -1,9 +1,54 @@
 Shell is a class to help interaction with the user such as asking him questions.
 
-## ask(statement, default: nil)
-This is the simpliest interaction. It ask the user for a reply by printing the statement.
-If the user reply nothing then the default value will be used.
+# Create a new shell
 
+```ruby
+# Simple creation
+Clin::Shell.new
+
+#  Use other input
+Clin::Shell.new(input: my_stdin)
+
+# Use other output
+Clin::Shell.new(output: my_stdout)
+```
+
+# Available methods:
+
+
+## #ask
+This is the simplest interaction. It ask the user for a reply by printing the statement.
+If the user reply nothing then the default value will be used.
+```ruby
+shell = Clin::Shell.new
+
+# Simple ask
+value = shell.ask('Where are you from?')
+# $ Where are you from? France
+value # => 'France'
+
+# With default value
+value = shell.ask('Where are you from?', default: 'France')
+# $ Where are you from?
+value # => 'France'
+
+# Using autocomplete
+shell.ask('Where are you from?', autocomplete: %w(usa france germany italy))
+
+# Using autocomplete with proc
+auto_proc = proc do |s| # s is the currently inputed content by the user(see Readline)
+ s == 'f' ? 'France' : s # Will autocomplete france if tab when input is f
+end
+shell.ask('Where are you from?', autocomplete: auto_proc)
+
+# Don't show user input
+value = shell.ask('Where are you from?', echo: false)
+# $ Where are you from?
+value # => 'France'
+
+# Don't add user input to history(if user reply is sensitive for example).
+value = shell.ask('Where are you from?', add_to_history: false)
+```
 ## choose(statement, choices, default: nil, allow_initials: false)
 Choose will ask the user to make a choice in the given list of `choices`.
 * `choices`: List of choices. This can be an array of choices or a Hash with the key being the choice and value the description.
